@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>株式会社ファウンデーションデータ | システム開発・IT支援</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&family=Noto+Sans+JP:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #0c0f14;
+      --card: #151922;
+      --card-border: #252b36;
+      --text: #e4e8ed;
+      --text-muted: #8b95a5;
+      --accent: #22d3ee;
+      --accent-hover: #67e8f9;
+      --gradient: linear-gradient(135deg, #22d3ee 0%, #6366f1 100%);
+    }
+    body {
+      margin: 0;
+      font-family: "Noto Sans JP", "Outfit", sans-serif;
+      line-height: 1.7;
+      color: var(--text);
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(34,211,238,0.15), transparent),
+                  linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.3) 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .header {
+      position: relative;
+      color: #fff;
+      padding: 4rem 2rem;
+      text-align: center;
+      min-height: 300px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: linear-gradient(180deg, rgba(12,15,20,0.6) 0%, var(--bg) 100%),
+                  url('https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200') center/cover no-repeat;
+      border-bottom: 1px solid var(--card-border);
+    }
+    .header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 120px;
+      height: 3px;
+      background: var(--gradient);
+      border-radius: 2px;
+    }
+    .header h1 { margin: 0; font-size: 1.75rem; font-weight: 700; letter-spacing: 0.02em; }
+    .header > p { margin: 0.5rem 0 0; color: var(--accent); font-size: 0.95rem; font-weight: 600; letter-spacing: 0.1em; }
+    .nav { margin-top: 2rem; }
+    .nav a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.5rem 1.25rem;
+      border: 1px solid rgba(34,211,238,0.4);
+      border-radius: 8px;
+      transition: all 0.25s ease;
+    }
+    .nav a:hover {
+      background: rgba(34,211,238,0.15);
+      border-color: var(--accent);
+      box-shadow: 0 0 20px rgba(34,211,238,0.2);
+    }
+    main { flex: 1; max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem; width: 100%; position: relative; z-index: 1; }
+    section { margin-bottom: 4rem; }
+    section h2 {
+      font-size: 1.25rem;
+      color: var(--text);
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.6rem;
+      border-bottom: 2px solid var(--card-border);
+    }
+    section h2::before {
+      content: '';
+      display: inline-block;
+      width: 4px;
+      height: 1em;
+      background: var(--gradient);
+      margin-right: 0.5rem;
+      vertical-align: -0.15em;
+      border-radius: 2px;
+    }
+    .services-category {
+      margin-bottom: 2rem;
+      padding: 1.5rem 1.75rem;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      transition: border-color 0.25s ease;
+    }
+    .services-category:hover { border-color: rgba(34,211,238,0.3); }
+    .services-category h3 { font-size: 1rem; color: var(--accent); margin-bottom: 0.75rem; font-weight: 600; }
+    .services-category ul { margin: 0; padding-left: 1.25rem; color: var(--text-muted); }
+    .services-category li { margin-bottom: 0.4rem; }
+    .message {
+      background: var(--card);
+      padding: 1.5rem 1.5rem 1.5rem 2rem;
+      margin: 0;
+      border-radius: 0 8px 8px 0;
+      border: 1px solid var(--card-border);
+      border-left: 4px solid var(--accent);
+      color: var(--text-muted);
+    }
+    table.company {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.95rem;
+      background: var(--card);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--card-border);
+    }
+    table.company th,
+    table.company td {
+      padding: 1rem 1.25rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--card-border);
+    }
+    table.company tr:last-child th,
+    table.company tr:last-child td { border-bottom: none; }
+    table.company th {
+      width: 140px;
+      background: rgba(34,211,238,0.08);
+      font-weight: 600;
+      color: var(--accent);
+    }
+    table.company td { color: var(--text-muted); }
+    .strengths-list { list-style: none; padding: 0; margin: 0; }
+    .strengths-list li {
+      margin-bottom: 1rem;
+      padding: 1.5rem 1.75rem;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      transition: all 0.25s ease;
+    }
+    .strengths-list li:hover {
+      border-color: rgba(34,211,238,0.3);
+      transform: translateX(4px);
+    }
+    .strengths-list .num { font-weight: 700; color: var(--accent); margin-bottom: 0.4rem; font-size: 1rem; }
+    .strengths-list .desc { margin: 0; color: var(--text-muted); }
+    footer {
+      padding: 1.5rem 2rem;
+      background: var(--card);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid var(--card-border);
+    }
+    footer p { margin: 0.25rem 0; }
+    footer strong { color: var(--text); }
+    .cta-box {
+      padding: 2.5rem;
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: var(--gradient);
+    }
+    .cta-box p { margin: 0 0 1.25rem; color: var(--text-muted); font-size: 1.1rem; }
+    .btn-cta {
+      display: inline-block;
+      padding: 0.85rem 2.25rem;
+      background: var(--gradient);
+      color: #0c0f14;
+      text-decoration: none;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 15px rgba(34,211,238,0.3);
+    }
+    .btn-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(34,211,238,0.4);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>株式会社ファウンデーションデータ</h1>
+    <p>システム開発・IT支援</p>
+    <nav class="nav">
+      <a href="apply.html">採用情報（Join Us） → 応募フォーム</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="services">
+      <h2>事業内容（Services）</h2>
+
+      <div class="services-category">
+        <h3>システム開発</h3>
+        <ul>
+          <li>業務システム開発</li>
+          <li>Webアプリケーション開発</li>
+          <li>保守・運用サポート</li>
+        </ul>
+      </div>
+
+      <div class="services-category">
+        <h3>ITサポート・相談</h3>
+        <ul>
+          <li>IT導入相談</li>
+          <li>小規模システム改善</li>
+          <li>技術顧問対応</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="message">
+      <h2>社長挨拶</h2>
+      <p class="message">
+        私たちは「誠実・信頼・継続」を大切にし、お客様と長く付き合えるパートナーを目指しています。
+      </p>
+    </section>
+
+    <section id="company">
+      <h2>会社概要（Company）</h2>
+      <table class="company">
+        <tr><th>会社名</th><td>株式会社ファウンデーションデータ</td></tr>
+        <tr><th>設立</th><td>2024年10月</td></tr>
+        <tr><th>資本金</th><td>500万円</td></tr>
+        <tr><th>所在地</th><td>〒277-0862 千葉県柏市篠籠田1022番地5</td></tr>
+        <tr><th>代表者</th><td>代表取締役　崔　龍　取締役　李　伝奇</td></tr>
+        <tr><th>事業内容</th><td>システム開発、IT支援</td></tr>
+        <tr><th>取引先</th><td>株式会社イー・ビジネス<br>Frontier-info株式会社<br>UTS株式会社<br>株式会社FAB トラスト</td></tr>
+      </table>
+    </section>
+
+    <section id="strengths">
+      <h2>選ばれる理由（Strengths）</h2>
+      <ul class="strengths-list">
+        <li>
+          <p class="num">1. 丁寧なヒアリング</p>
+          <p class="desc">お客様の業務内容を理解した上で、最適な提案を行います。</p>
+        </li>
+        <li>
+          <p class="num">2. 継続的なサポート</p>
+          <p class="desc">導入後も安心してご利用いただける体制を整えています。</p>
+        </li>
+      </ul>
+    </section>
+
+    <section id="recruit-cta">
+      <h2>採用情報（Join Us）</h2>
+      <div class="cta-box">
+        <p>採用応募はこちら</p>
+        <a href="apply.html" class="btn-cta">応募フォームへ</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p><strong>会社住所：</strong>〒277-0862 千葉県柏市篠籠田1022番地5</p>
+  </footer>
+
+</body>
+</html>
